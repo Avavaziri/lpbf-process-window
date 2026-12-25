@@ -1,0 +1,43 @@
+# Material presets for lpbf-process-window (SI units throughout).
+#
+# These are APPROXIMATE, TEMPERATURE-INDEPENDENT inputs of the kind used in
+# analytical Rosenthal screening. Real conductivity, heat capacity and
+# absorptivity change strongly with temperature, powder state and machine, so
+# each value below is a single rough average. Replace them with calibrated data
+# for your alloy, powder and machine before drawing any process conclusion.
+#
+# Keys:
+#   k       thermal conductivity            W/(m K)
+#   rho     density                         kg/m^3
+#   cp      specific heat capacity          J/(kg K)
+#   T_melt  melting isotherm used for the pool boundary    K
+#   T0      plate / powder start temperature               K
+#   eta     effective absorptivity (default; fitted by `calibrate`)  -
+#   a       laser beam radius               m
+#   t       layer thickness                 m
+#   h       hatch spacing                   m
+
+materials:
+  "316L":
+    description: "Austenitic stainless steel 316L (approximate constant properties)"
+    k: 20.0         # rough average between room temperature and solidus
+    rho: 7900.0
+    cp: 500.0
+    T_melt: 1700.0  # between solidus and liquidus
+    T0: 300.0
+    eta: 0.35
+    a: 40.0e-6
+    t: 30.0e-6
+    h: 100.0e-6
+
+  "Ti-6Al-4V":
+    description: "Titanium alloy Ti-6Al-4V (approximate constant properties)"
+    k: 12.0         # rough average; the room-temperature value is much lower
+    rho: 4430.0
+    cp: 600.0       # rough average; rises with temperature
+    T_melt: 1900.0  # between solidus and liquidus
+    T0: 300.0
+    eta: 0.35
+    a: 40.0e-6
+    t: 30.0e-6
+    h: 100.0e-6
